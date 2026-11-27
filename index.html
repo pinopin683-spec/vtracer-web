@@ -1,393 +1,247 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Susun Kata - 1000 Level</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.45)), 
-                              url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=85');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEK-STORE — Pusat Unduhan Aplikasi</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #060913;
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 28px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Grafis Bola Cahaya Animasi di Latar Belakang */
+    .bg-orb {
+      position: fixed; border-radius: 50%; filter: blur(80px);
+      z-index: 0; pointer-events: none; opacity: 0.45;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 260px; height: 260px; background: #2563eb; top: -60px; left: -60px; }
+    .orb-2 { width: 240px; height: 240px; background: #7c3aed; bottom: -40px; right: -50px; animation-delay: -4.5s; }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, 35px) scale(1.15); }
+    }
+
+    /* Pola Grid Grafis Tipis */
+    .bg-grid {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .wrap { max-width: 460px; margin: auto; position: relative; z-index: 1; }
+
+    /* Header & Judul Animasi Shimmer */
+    .head { text-align: center; margin-bottom: 26px; animation: fadeDown 0.6s ease-out; }
+    .logo-box {
+      width: 54px; height: 54px; margin: 0 auto 12px;
+      border-radius: 16px; display: grid; place-items: center;
+      background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(139,92,246,0.2));
+      border: 1px solid rgba(56,189,248,0.4);
+      box-shadow: 0 0 24px rgba(56,189,248,0.25);
+      animation: pulseGlow 3s infinite ease-in-out;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 18px rgba(56,189,248,0.25); transform: translateY(0); }
+      50% { box-shadow: 0 0 32px rgba(139,92,246,0.5); transform: translateY(-3px); }
+    }
+    h1 {
+      font-size: 28px; font-weight: 900; letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #38bdf8, #ffffff, #a78bfa, #38bdf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 4s linear infinite;
+    }
+    @keyframes shimmerText { to { background-position: 200% center; } }
+    .sub { font-size: 13px; color: #94a3b8; margin-top: 5px; }
+
+    /* Daftar 5 Kartu Aplikasi */
+    .list { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 13px 14px; border-radius: 16px;
+      opacity: 0; transform: translateY(16px);
+      animation: slideUp 0.5s ease-out forwards;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .card:nth-child(1) { animation-delay: 0.08s; }
+    .card:nth-child(2) { animation-delay: 0.16s; }
+    .card:nth-child(3) { animation-delay: 0.24s; }
+    .card:nth-child(4) { animation-delay: 0.32s; }
+    .card:nth-child(5) { animation-delay: 0.40s; }
+
+    @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card:hover {
+      transform: translateY(-3px) scale(1.01);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.2);
+    }
+
+    .icon {
+      width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0;
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .info { flex: 1; min-width: 0; }
+    .info b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .meta { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #94a3b8; margin-top: 3px; }
+    .tag {
+      color: #34d399; background: rgba(52, 211, 153, 0.12);
+      padding: 1px 7px; border-radius: 6px; font-weight: 600; font-size: 11px;
+    }
+
+    /* Tombol Unduh dengan Kilau Animasi */
+    .btn {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff; text-decoration: none; font-size: 13px; font-weight: 700;
+      padding: 9px 15px; border-radius: 11px; flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+      transition: transform 0.2s;
+    }
+    .btn::after {
+      content: ""; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: btnShine 3.5s infinite;
+    }
+    @keyframes btnShine {
+      0%, 65% { left: -100%; }
+      100% { left: 160%; }
+    }
+    .btn:active { transform: scale(0.94); }
+    .btn svg { width: 15px; height: 15px; }
+
+    /* Gaya Baris Coming Soon Tanpa Nama */
+    .card.soon {
+      border-style: dashed;
+      border-color: rgba(148, 163, 184, 0.18);
+      background: rgba(15, 23, 42, 0.42);
+    }
+    .card.soon:hover {
+      transform: translateY(-2px);
+      border-color: rgba(167, 139, 250, 0.35);
+      box-shadow: none;
+    }
+    .icon.soon-icon {
+      background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(139,92,246,0.14));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      animation: spinSlow 8s linear infinite;
+    }
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .soon-badge {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.6px;
+      text-transform: uppercase; color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+      padding: 6px 12px; border-radius: 99px; flex-shrink: 0;
+      animation: pulseSoon 2.4s ease-in-out infinite;
+    }
+    @keyframes pulseSoon {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .foot { text-align: center; font-size: 12px; color: #64748b; margin-top: 26px; }
+  </style>
 </head>
-<body class="text-white font-sans flex flex-col justify-between h-screen p-4 max-w-md mx-auto">
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
 
-    <!-- Audio Musik Latar Belakang -->
-    <audio id="bg-music" loop>
-        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
-    </audio>
-
-    <!-- Header Atas: Login Email, Info Level, Koin, & Musik -->
-    <div class="flex flex-col gap-2 bg-black/80 backdrop-blur-md p-3.5 rounded-2xl border border-gray-700 shadow-xl">
-        
-        <!-- Menu Login Email (Paling Atas) -->
-        <div id="login-container" class="flex items-center gap-2 bg-zinc-900/90 px-3 py-1.5 rounded-xl border border-gray-700 text-xs">
-            <span id="user-status" class="truncate flex-1 text-gray-300">👤 Belum Login</span>
-            <button onclick="prosesLogin()" id="btn-login-logout" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-lg font-bold transition">Login</button>
-        </div>
-
-        <div class="flex justify-between items-center">
-            <span id="level-text" class="text-sm font-bold text-rose-400">Level Rahasia</span>
-            <div class="flex items-center gap-2">
-                <!-- Tombol Musik On/Off -->
-                <button onclick="toggleMusik()" id="btn-musik" class="bg-zinc-900 hover:bg-zinc-800 px-2.5 py-1 rounded-full text-xs border border-gray-700 transition">
-                    🔇 Musik
-                </button>
-                <div class="flex items-center gap-1.5 bg-zinc-900 px-3 py-1 rounded-full border border-gray-700">
-                    <span>🪙</span>
-                    <span id="coin-text" class="text-sm font-bold">120 / 1000</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Tombol WD DANA & Riwayat -->
-        <div class="flex gap-2">
-            <button onclick="tarikSaldoDana()" class="flex-1 bg-zinc-900 hover:bg-zinc-800 text-blue-400 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center gap-1.5 border border-blue-500/30 shadow">
-                <span>💸 Tukar DANA (Min. 1000)</span>
-            </button>
-            <button onclick="lihatRiwayatWD()" class="bg-zinc-900 hover:bg-zinc-800 text-amber-400 font-bold px-3 py-2.5 rounded-xl text-xs transition border border-amber-500/30 shadow">
-                📋 Riwayat WD
-            </button>
-        </div>
+  <div class="wrap">
+    <div class="head">
+      <div class="logo-box">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+      </div>
+      <h1>CEK-STORE</h1>
+      <p class="sub">Unduh aplikasi resmi yang tersedia</p>
     </div>
 
-    <!-- Area Permainan Susun Kata -->
-    <div class="flex flex-col items-center justify-center my-auto w-full">
-        <h2 class="text-xs font-bold mb-4 text-white tracking-widest uppercase drop-shadow-md bg-black/50 px-4 py-1 rounded-full">SUSUN HURUF ACAK</h2>
-        
-        <!-- Kotak Tempat Jawaban -->
-        <div id="answer-box" class="flex gap-2 mb-8 min-h-[60px] items-center justify-center">
-            <!-- Slot jawaban terisi otomatis -->
+    <div class="list">
+      <!-- Baris 1: Aktif -->
+      <div class="card">
+        <div class="icon" style="background:linear-gradient(135deg,#3b82f6,#8b5cf6)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
         </div>
+        <div class="info">
+          <b>CEK-BUILDER</b>
+          <div class="meta"><span class="tag">Rilis</span><span>•</span><span>APK</span></div>
+        </div>
+        <a class="btn" href="link-cek-builder.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Unduh
+        </a>
+      </div>
 
-        <!-- Pilihan Huruf Acak -->
-        <div id="letter-pool" class="flex flex-wrap gap-3 justify-center max-w-xs">
-            <!-- Tombol huruf muncul di sini -->
+      <!-- Baris 2: Coming Soon Tanpa Nama -->
+      <div class="card soon">
+        <div class="icon soon-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
         </div>
+        <div class="info">
+          <div class="meta"><span>Segera hadir</span></div>
+        </div>
+        <span class="soon-badge">Coming Soon</span>
+      </div>
+
+      <!-- Baris 3: Coming Soon Tanpa Nama -->
+      <div class="card soon">
+        <div class="icon soon-icon" style="animation-delay:-2s">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <div class="info">
+          <div class="meta"><span>Segera hadir</span></div>
+        </div>
+        <span class="soon-badge">Coming Soon</span>
+      </div>
+
+      <!-- Baris 4: Coming Soon Tanpa Nama -->
+      <div class="card soon">
+        <div class="icon soon-icon" style="animation-delay:-4s">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <div class="info">
+          <div class="meta"><span>Segera hadir</span></div>
+        </div>
+        <span class="soon-badge">Coming Soon</span>
+      </div>
+
+      <!-- Baris 5: Coming Soon Tanpa Nama -->
+      <div class="card soon">
+        <div class="icon soon-icon" style="animation-delay:-6s">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>
+        </div>
+        <div class="info">
+          <div class="meta"><span>Segera hadir</span></div>
+        </div>
+        <span class="soon-badge">Coming Soon</span>
+      </div>
     </div>
 
-    <!-- Tombol Kontrol Bawah -->
-    <div class="space-y-2 mb-2">
-        <button onclick="cekJawaban()" class="w-full bg-rose-600 hover:bg-rose-700 font-bold py-3 rounded-2xl transition shadow-xl text-white tracking-wide">
-            Periksa Jawaban
-        </button>
-        
-        <!-- Tombol Bantuan Petunjuk (+20 Koin) -->
-        <button id="btn-bantuan" onclick="bukaBantuan()" class="w-full bg-black/90 hover:bg-black border border-gray-700 text-amber-400 font-semibold py-2.5 rounded-2xl text-sm transition backdrop-blur-md shadow-lg flex items-center justify-center gap-2">
-            <span>💡</span> <span id="text-bantuan">Buka Petunjuk (+20 Koin)</span>
-        </button>
-
-        <!-- Tombol Link Afiliasi Harian -->
-        <button id="btn-afiliasi" onclick="klaimAfiliasi()" class="w-full bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 border border-emerald-500/40 text-white font-bold py-2.5 rounded-2xl text-xs transition shadow-lg flex items-center justify-center gap-2">
-            <span>🔥</span> <span>Klaim Bonus Afiliasi Hari Ini (+100 Koin)</span>
-        </button>
-    </div>
-
-    <!-- Skrip Logika Game -->
-    <script>
-        let currentLevel = parseInt(localStorage.getItem('game_level')) || 1;
-        let koinHariIni = parseInt(localStorage.getItem('daily_coins')) || 120;
-        let userEmail = localStorage.getItem('user_email') || '';
-        let cooldownWaktu = 0; 
-        let timerInterval = null;
-        let isMusikPlaying = false;
-        
-        const gamePool = [
-            { soal: "KATA", acak: ["T", "A", "K", "A"] },
-            { soal: "BUKU", acak: ["U", "K", "B", "U"] },
-            { soal: "PIZZA", acak: ["Z", "A", "P", "Z", "I"] },
-            { soal: "KODE", acak: ["E", "D", "O", "K"] },
-            { soal: "GAME", acak: ["M", "A", "E", "G"] },
-            { soal: "PANTAI", acak: ["I", "A", "T", "N", "A", "P"] },
-            { soal: "KASUR", acak: ["R", "U", "S", "A", "K"] },
-            { soal: "LAMPU", acak: ["U", "P", "M", "A", "L"] }
-        ];
-
-        let currentData = {};
-        let selectedLetters = [];
-
-        function updateUI() {
-            document.getElementById('coin-text').innerText = `${koinHariIni} / 1000`;
-            document.getElementById('level-text').innerText = `Tahap Misteri (${currentLevel}/1000)`;
-            
-            let statusText = document.getElementById('user-status');
-            let btnAuth = document.getElementById('btn-login-logout');
-            if (userEmail) {
-                statusText.innerText = `✉️ ${userEmail}`;
-                btnAuth.innerText = "Logout";
-                btnAuth.className = "bg-zinc-700 hover:bg-zinc-600 text-white px-3 py-1 rounded-lg font-bold transition";
-            } else {
-                statusText.innerText = `👤 Belum Login`;
-                btnAuth.innerText = "Login";
-                btnAuth.className = "bg-rose-600 hover:bg-rose-700 text-white px-3 py-1 rounded-lg font-bold transition";
-            }
-        }
-
-        // Fungsi Login Terhubung ke Server Ubuntu Termux
-        async function prosesLogin() {
-            if (userEmail) {
-                if (confirm("Apakah kamu ingin keluar (logout) dari akun ini?")) {
-                    localStorage.removeItem('user_email');
-                    userEmail = '';
-                    updateUI();
-                    alert("✅ Berhasil keluar akun.");
-                }
-            } else {
-                let inputEmail = prompt("Masukkan alamat Email kamu untuk mulai bermain & menyimpan progres:");
-                if (inputEmail && inputEmail.includes("@")) {
-                    userEmail = inputEmail.trim();
-                    localStorage.setItem('user_email', userEmail);
-                    
-                    // Sinkronisasi ke backend server Ubuntu
-                    await prosesLoginServer(userEmail);
-                    
-                    updateUI();
-                } else if (inputEmail) {
-                    alert("⚠️ Format email tidak valid!");
-                }
-            }
-        }
-
-        // Fungsi Fetch API ke Server Backend Ubuntu
-        async function prosesLoginServer(emailInput) {
-            try {
-                let response = await fetch('http://192.168.8.100:8080/api.php?action=login', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: emailInput })
-                });
-                let result = await response.json();
-                if (result.status === 'success') {
-                    console.log("Data player disinkronkan ke server:", result.data);
-                    koinHariIni = result.data.coins;
-                    currentLevel = result.data.current_level;
-                    updateUI();
-                }
-            } catch (error) {
-                console.error("Gagal terhubung ke server backend:", error);
-            }
-        }
-
-        function loadLevel() {
-            if (currentLevel > 1000) {
-                alert("🏆 Luar biasa! Kamu telah menamatkan 1000 Tahap. Permainan direset ulang dari awal.");
-                currentLevel = 1;
-            }
-
-            let index = (currentLevel - 1) % gamePool.length;
-            currentData = gamePool[index];
-            selectedLetters = [];
-
-            updateUI();
-            renderPool();
-            renderAnswerBox();
-            cekStatusAfiliasiHarian();
-        }
-
-        function renderPool() {
-            const poolDiv = document.getElementById('letter-pool');
-            poolDiv.innerHTML = '';
-            
-            currentData.acak.forEach((huruf, idx) => {
-                let btn = document.createElement('button');
-                btn.innerText = huruf;
-                btn.className = "w-12 h-12 bg-black/85 backdrop-blur-md border border-gray-700 hover:border-rose-500 rounded-2xl font-bold text-lg text-white shadow-xl transition flex items-center justify-center";
-                btn.onclick = () => pilihHuruf(huruf, idx, btn);
-                poolDiv.appendChild(btn);
-            });
-        }
-
-        function renderAnswerBox() {
-            const answerDiv = document.getElementById('answer-box');
-            answerDiv.innerHTML = '';
-
-            for (let i = 0; i < currentData.soal.length; i++) {
-                let slot = document.createElement('div');
-                slot.className = "w-12 h-12 bg-black/85 backdrop-blur-md border-2 border-dashed border-gray-600 rounded-2xl flex items-center justify-center font-bold text-lg text-rose-400 shadow-inner";
-                slot.innerText = selectedLetters[i] || '';
-                answerDiv.appendChild(slot);
-            }
-        }
-
-        function pilihHuruf(huruf, idx, btnElement) {
-            if (selectedLetters.length < currentData.soal.length) {
-                selectedLetters.push(huruf);
-                btnElement.style.opacity = '0.3';
-                btnElement.disabled = true;
-                renderAnswerBox();
-            }
-        }
-
-        function cekJawaban() {
-            let jawabanUser = selectedLetters.join('');
-            if (jawabanUser === currentData.soal) {
-                alert("🎉 Benar! Tahap terlewati, koin bertambah.");
-                
-                if (koinHariIni < 1000) {
-                    koinHariIni += 20;
-                    localStorage.setItem('daily_coins', koinHariIni);
-                }
-
-                currentLevel++;
-                localStorage.setItem('game_level', currentLevel);
-                loadLevel();
-            } else {
-                alert("❌ Susunan kata masih salah. Ayo coba lagi!");
-                loadLevel();
-            }
-        }
-
-        setInterval(() => {
-            if (window.AndroidInterface && typeof window.AndroidInterface.showInterstitialAd === 'function') {
-                window.AndroidInterface.showInterstitialAd();
-            } else {
-                console.log("Simulasi Timer 3 Menit: Iklan Interstitial dipicu otomatis.");
-            }
-        }, 180000);
-
-        const WAKTU_24_JAM = 24 * 60 * 60 * 1000;
-
-        function cekStatusAfiliasiHarian() {
-            let terakhirKlaim = localStorage.getItem('last_affiliate_claim');
-            let waktuSekarang = new Date().getTime();
-            let btnAfiliasi = document.getElementById('btn-afiliasi');
-
-            if (terakhirKlaim && (waktuSekarang - terakhirKlaim < WAKTU_24_JAM)) {
-                btnAfiliasi.style.display = 'none';
-            } else {
-                btnAfiliasi.style.display = 'flex';
-            }
-        }
-
-        function klaimAfiliasi() {
-            let terakhirKlaim = localStorage.getItem('last_affiliate_claim');
-            let waktuSekarang = new Date().getTime();
-
-            if (terakhirKlaim && (waktuSekarang - terakhirKlaim < WAKTU_24_JAM)) {
-                alert("⚠️ Bonus afiliasi hari ini sudah diklaim!");
-                return;
-            }
-
-            let linkAffiliasi = "https://shopee.co.id/universal-link/your-affiliate-id"; 
-            window.open(linkAffiliasi, '_blank');
-
-            if (koinHariIni < 1000) {
-                koinHariIni += 100;
-                localStorage.setItem('daily_coins', koinHariIni);
-            }
-
-            localStorage.setItem('last_affiliate_claim', waktuSekarang);
-            alert("✅ Selamat! Kamu mendapatkan bonus +100 Koin.");
-            
-            updateUI();
-            cekStatusAfiliasiHarian();
-        }
-
-        function bukaBantuan() {
-            if (cooldownWaktu > 0) {
-                alert(`⏳ Petunjuk masih dikunci! Tunggu ${Math.ceil(cooldownWaktu / 60)} menit lagi.`);
-                return;
-            }
-
-            let hurufPertama = currentData.soal[0];
-            alert(`💡 Petunjuk: Huruf awal adalah "${hurufPertama}"\n🎁 Bonus +20 Koin ditambahkan!`);
-
-            if (koinHariIni < 1000) {
-                koinHariIni += 20;
-                localStorage.setItem('daily_coins', koinHariIni);
-                updateUI();
-            }
-
-            cooldownWaktu = 300; 
-            mulaiTimerBantuan();
-        }
-
-        function mulaiTimerBantuan() {
-            let btnText = document.getElementById('text-bantuan');
-            let btnBantuan = document.getElementById('btn-bantuan');
-            
-            clearInterval(timerInterval);
-            btnBantuan.style.opacity = '0.6';
-
-            timerInterval = setInterval(() => {
-                cooldownWaktu--;
-                let menit = Math.floor(cooldownWaktu / 60);
-                let detik = cooldownWaktu % 60;
-                btnText.innerText = `Tunggu Bantuan (${menit}:${detik < 10 ? '0' : ''}${detik})`;
-
-                if (cooldownWaktu <= 0) {
-                    clearInterval(timerInterval);
-                    btnText.innerText = "💡 Buka Petunjuk (+20 Koin)";
-                    btnBantuan.style.opacity = '1';
-                }
-            }, 1000);
-        }
-
-        function toggleMusik() {
-            let audio = document.getElementById('bg-music');
-            let btnMusik = document.getElementById('btn-musik');
-
-            if (isMusikPlaying) {
-                audio.pause();
-                isMusikPlaying = false;
-                btnMusik.innerText = "🔇 Musik";
-            } else {
-                audio.play().catch(e => console.log("Audio diblokir browser."));
-                isMusikPlaying = true;
-                btnMusik.innerText = "🔊 Musik On";
-            }
-        }
-
-        function tarikSaldoDana() {
-            if (!userEmail) {
-                alert("⚠️ Silakan Login dengan Email kamu terlebih dahulu!");
-                return;
-            }
-
-            if (koinHariIni < 1000) {
-                alert("⚠️ Koin belum cukup! Minimal 1.000 koin untuk penarikan ke DANA.");
-            } else {
-                let nomorDana = prompt("Masukkan nomor akun DANA kamu (contoh: 08123456789):");
-                if (nomorDana) {
-                    let tanggalWd = new Date().toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
-                    
-                    let riwayatList = JSON.parse(localStorage.getItem('wd_history')) || [];
-                    riwayatList.unshift({
-                        email: userEmail,
-                        nomor: nomorDana,
-                        nominal: "Rp1.000 (1000 Koin)",
-                        waktu: tanggalWd,
-                        status: "Diproses Admin"
-                    });
-                    localStorage.setItem('wd_history', JSON.stringify(riwayatList));
-
-                    alert(`✅ Permintaan penarikan ke DANA (${nomorDana}) berhasil dikirim!`);
-                    koinHariIni -= 1000;
-                    localStorage.setItem('daily_coins', koinHariIni);
-                    updateUI();
-                }
-            }
-        }
-
-        function lihatRiwayatWD() {
-            let riwayatList = JSON.parse(localStorage.getItem('wd_history')) || [];
-            if (riwayatList.length === 0) {
-                alert("📋 Belum ada riwayat penarikan saldo DANA.");
-            } else {
-                let pesan = "📋 RIWAYAT PENARIKAN DANA:\n\n";
-                riwayatList.forEach((item, idx) => {
-                    pesan += `${idx + 1}. ${item.nominal}\n   No: ${item.nomor} (${item.status})\n   Waktu: ${item.waktu}\n\n`;
-                });
-                alert(pesan);
-            }
-        }
-
-        window.onload = loadLevel;
-    </script>
+    <div class="foot">© 2026 CEK-STORE</div>
+  </div>
 </body>
 </html>
